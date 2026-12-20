@@ -1,0 +1,21 @@
+[project]
+name = "salutech"
+version = "0.1.0"
+description = "Prova de conceito com dados sintéticos: identificação de utentes e histórico de atendimentos partilhado entre unidades de saúde (contexto: Angola)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "fastapi>=0.168.3",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
