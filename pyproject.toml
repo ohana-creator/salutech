@@ -17,5 +17,20 @@ pythonpath = ["."]
 [dependency-groups]
 dev = [
     "httpx>=0.29.0",
+    "pre-commit>=4.7.0",
     "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F: erros e pyflakes; I: ordem dos imports; B: bugs prováveis;
+# UP: sintaxe moderna; SIM: simplificações; S: regras de segurança (bandit)
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# assert é o normal em testes
+"tests/*" = ["S101"]
